@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FBFBFD;
+  --card: #FFFFFF;
+
+  --primary: #1449C4;
+  --secondary: #2F8AFF;
+
+  --text: #14161C;
+  --text-secondary: #545866;
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+body {
+
+  background: var(--background);
+  color: var(--text);
+
+  font-family:
+    var(--font-geist-sans),
+    Arial,
+    Helvetica,
+    sans-serif;
+
+}
+
+
+a {
+  text-decoration:none;
+}
+
+
+::selection {
+  background:#1449C4;
+  color:white;
+}
