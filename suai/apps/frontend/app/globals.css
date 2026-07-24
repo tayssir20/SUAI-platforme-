@@ -1,47 +1,62 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FBFBFD;
-  --card: #FFFFFF;
+  --background: #fbfbfd;
+  --foreground: #14161c;
 
-  --primary: #1449C4;
-  --secondary: #2F8AFF;
+  --primary: #1449c4;
+  --primary-light: #2f8aff;
 
-  --text: #14161C;
   --text-secondary: #545866;
+
+  --border: #e5e7eb;
+
+  --card: #ffffff;
 }
-
-
-* {
-  box-sizing: border-box;
-}
-
 
 html {
   scroll-behavior: smooth;
 }
 
-
 body {
-
   background: var(--background);
-  color: var(--text);
-
-  font-family:
-    var(--font-geist-sans),
-    Arial,
-    Helvetica,
-    sans-serif;
-
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-
-a {
-  text-decoration:none;
+section {
+  scroll-margin-top: 90px;
 }
 
+.container-custom {
+  max-width: 1280px;
+  margin: auto;
+  padding-inline: 1.5rem;
+}
 
-::selection {
-  background:#1449C4;
-  color:white;
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  padding: .85rem 1.6rem;
+  border-radius: .75rem;
+  transition: .3s;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: var(--primary-light);
+}
+
+.btn-outline {
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  padding: .85rem 1.6rem;
+  border-radius: .75rem;
+  transition: .3s;
+  font-weight: 600;
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: white;
 }

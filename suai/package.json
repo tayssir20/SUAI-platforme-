@@ -17,9 +17,12 @@
   "engines": {
     "node": ">=18"
   },
- 
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ]
+ "workspaces": [
+  "apps/frontend",
+  "apps/backend",
+  "packages/*"
+],
+  "dependencies": {
+    "react-icons": "^5.7.0"
+  }
 }
