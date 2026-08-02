@@ -1,106 +1,134 @@
+"use client";
+
+
+import Image from "next/image";
+import Link from "next/link";
+
+
 import {
-  FaLinkedin,
-  FaFacebook,
-  FaInstagram,
-  FaGithub
+FaLinkedin,
+FaFacebook,
+FaInstagram
 } from "react-icons/fa";
 
 
-export default function Footer() {
+import styles from "./footer.module.css";
+
+
+
+const companyLinks=[
+
+{
+name:"À propos",
+href:"/about"
+},
+
+{
+name:"Références",
+href:"/references"
+},
+
+{
+name:"Carrières",
+href:"/careers"
+},
+
+{
+name:"Contact",
+href:"/contact"
+}
+
+];
+
+
+
+const services=[
+
+"Call Center",
+
+"Solutions IT",
+
+"Développement logiciel",
+
+"Transformation digitale"
+
+];
+
+
+
+export default function Footer(){
 
 
 return (
 
-<footer
-className="
-bg-[#14161C]
-text-white
-py-20
-mt-20
-"
->
-
-<div
-className="
-max-w-7xl
-mx-auto
-px-6
-grid
-grid-cols-1
-md:grid-cols-4
-gap-12
-"
->
+<footer className={styles.footer}>
 
 
-{/* Brand */}
+<div className={styles.glow}/>
+
+
+
+<div className={styles.container}>
+
+
+<div className={styles.grid}>
+
+
+{/* BRAND */}
+
 
 <div>
 
-<h3
-className="
-text-3xl
-font-bold
-text-white
-"
->
-SUAI
-</h3>
+
+<Link href="/">
+
+<Image
+
+src="/images/logo.png"
+
+alt="SUAI"
+
+width={150}
+
+height={50}
+
+/>
+
+</Link>
 
 
-<p
-className="
-mt-5
-text-gray-400
-leading-relaxed
-"
->
+
+<p className={styles.description}>
+
 Solutions Call Center & IT
-pour accompagner votre transformation digitale.
+pour accompagner votre transformation digitale
+et améliorer votre performance.
+
 </p>
 
 
-<div
-className="
-flex
-gap-4
-mt-6
-"
->
 
-<a
-href="#"
-className="
-text-gray-400
-hover:text-white
-transition
-"
->
-<FaLinkedin size={20}/>
+<div className={styles.socials}>
+
+
+<a href="#">
+
+<FaLinkedin/>
+
 </a>
 
 
-<a
-href="#"
-className="
-text-gray-400
-hover:text-white
-transition
-"
->
-<FaFacebook size={20}/>
+<a href="#">
+
+<FaFacebook/>
+
 </a>
 
 
-<a
-href="#"
-className="
-text-gray-400
-hover:text-white
-transition
-"
->
-<FaInstagram size={20}/>
+<a href="#">
+
+<FaInstagram/>
+
 </a>
 
 
@@ -113,46 +141,48 @@ transition
 
 
 
-{/* Navigation */}
+
+{/* COMPANY */}
+
 
 <div>
 
-<h4
-className="
-font-semibold
-text-lg
-"
->
+
+<h4>
+
 Entreprise
+
 </h4>
 
 
-<ul
-className="
-mt-5
-space-y-3
-text-gray-400
-"
->
 
-<li className="hover:text-white transition">
-À propos
+<ul>
+
+{
+
+companyLinks.map((item)=>(
+
+
+<li key={item.name}>
+
+
+<Link href={item.href}>
+
+{item.name}
+
+</Link>
+
+
 </li>
 
-<li className="hover:text-white transition">
-Nos références
-</li>
 
-<li className="hover:text-white transition">
-Carrière
-</li>
+))
 
-<li className="hover:text-white transition">
-Contact
-</li>
+}
 
 
 </ul>
+
 
 </div>
 
@@ -160,43 +190,39 @@ Contact
 
 
 
-{/* Services */}
+
+
+{/* SERVICES */}
+
 
 <div>
 
-<h4
-className="
-font-semibold
-text-lg
-"
->
+
+<h4>
+
 Services
+
 </h4>
 
 
-<ul
-className="
-mt-5
-space-y-3
-text-gray-400
-"
->
 
-<li>
-Call Center
+<ul>
+
+{
+
+services.map(service=>(
+
+
+<li key={service}>
+
+{service}
+
 </li>
 
-<li>
-IT Services
-</li>
 
-<li>
-Développement logiciel
-</li>
+))
 
-<li>
-Transformation digitale
-</li>
+}
 
 
 </ul>
@@ -208,38 +234,43 @@ Transformation digitale
 
 
 
-{/* Contact */}
+
+
+{/* CONTACT */}
+
 
 <div>
 
-<h4
-className="
-font-semibold
-text-lg
-"
->
+
+<h4>
+
 Contact
+
 </h4>
 
 
-<ul
-className="
-mt-5
-space-y-3
-text-gray-400
-"
->
+
+<ul>
+
 
 <li>
-Tunisie
+
+📍 Tunisie
+
 </li>
 
-<li>
-contact@suai.com
-</li>
 
 <li>
-+216 XX XXX XXX
+
+✉ contact@suai.com
+
+</li>
+
+
+<li>
+
+☎ +216 XX XXX XXX
+
 </li>
 
 
@@ -250,57 +281,50 @@ contact@suai.com
 
 
 
+
 </div>
 
 
 
 
 
-{/* Bottom */}
 
-<div
-className="
-max-w-7xl
-mx-auto
-px-6
-mt-16
-pt-8
-border-t
-border-gray-700
-flex
-flex-col
-md:flex-row
-justify-between
-gap-4
-text-gray-500
-text-sm
-"
->
+
+
+<div className={styles.bottom}>
 
 
 <p>
+
 © 2026 SUAI. Tous droits réservés.
+
 </p>
 
 
-<div
-className="
-flex
-gap-6
-"
->
 
-<a className="hover:text-white transition">
+<div>
+
+
+<Link href="/privacy">
+
 Politique de confidentialité
-</a>
+
+</Link>
 
 
-<a className="hover:text-white transition">
+
+<Link href="/terms">
+
 Conditions d'utilisation
-</a>
+
+</Link>
 
 
 </div>
+
+
+</div>
+
 
 
 </div>
@@ -308,6 +332,7 @@ Conditions d'utilisation
 
 
 </footer>
+
 
 )
 

@@ -1,0 +1,27 @@
+.blueGlow{
+  position:absolute;
+  top:-300px;
+  right:-200px;
+  width:700px;
+  height:700px;
+  background:radial-gradient(
+      circle,
+      rgba(47,138,255,.25),
+      transparent 70%
+  );
+  filter:blur(50px);
+}
+
+.blueGlow2{
+  position:absolute;
+  bottom:-300px;
+  left:-200px;
+  width:600px;
+  height:600px;
+  background:radial-gradient(
+      circle,
+      rgba(20,73,196,.18),
+      transparent 70%
+  );
+  filter:blur(60px);
+}
