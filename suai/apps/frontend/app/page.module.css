@@ -1,0 +1,168 @@
+/* ===========================
+   HOME PAGE
+=========================== */
+
+.main {
+  position: relative;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+/* ===========================
+   Background Decorations
+=========================== */
+
+.main::before {
+  content: "";
+  position: absolute;
+  top: -350px;
+  right: -250px;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(37, 99, 235, 0.15) 0%,
+    rgba(37, 99, 235, 0) 70%
+  );
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.main::after {
+  content: "";
+  position: absolute;
+  bottom: -300px;
+  left: -250px;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.12) 0%,
+    rgba(59, 130, 246, 0) 70%
+  );
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+/* ===========================
+   Sections
+=========================== */
+
+.section {
+  position: relative;
+  padding: 120px 0;
+  z-index: 2;
+}
+
+.sectionAlt {
+  position: relative;
+  padding: 120px 0;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f8fbff 50%,
+    #ffffff 100%
+  );
+  z-index: 2;
+}
+
+/* ===========================
+   CTA
+=========================== */
+
+.ctaSection {
+  position: relative;
+  padding: 140px 0;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.ctaSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(37, 99, 235, 0.08),
+      transparent 70%
+    );
+  pointer-events: none;
+}
+
+/* ===========================
+   Divider
+=========================== */
+
+.section:not(:first-child)::before,
+.sectionAlt::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(90%, 1200px);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(37, 99, 235, 0.15),
+    transparent
+  );
+}
+
+/* ===========================
+   Scroll animation
+=========================== */
+
+.section,
+.sectionAlt,
+.ctaSection {
+  animation: fadeUp 0.8s ease both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 1024px) {
+  .section,
+  .sectionAlt {
+    padding: 90px 0;
+  }
+
+  .ctaSection {
+    padding: 100px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .section,
+  .sectionAlt {
+    padding: 70px 0;
+  }
+
+  .ctaSection {
+    padding: 80px 0;
+  }
+
+  .main::before,
+  .main::after {
+    width: 400px;
+    height: 400px;
+  }
+}

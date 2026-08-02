@@ -1,94 +1,82 @@
 "use client";
 
+
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+
+import {
+ChevronDown,
+Menu,
+X,
+Headphones,
+Code2
+} from "lucide-react";
+
 import { useState } from "react";
 
-
-export default function Navbar() {
-
-
-const [open, setOpen] = useState(false);
+import { AnimatePresence, motion } from "framer-motion";
 
 
+import Button from "@/components/ui/Button";
 
-const links = [
+
+import styles from "./navbar.module.css";
+
+
+
+const links=[
+
 {
-name: "Accueil",
-href: "/",
+name:"Secteurs",
+href:"/secteurs"
 },
 
 {
-name: "Services",
-href: "/services",
+name:"Références",
+href:"/references"
 },
 
 {
-name: "Secteurs",
-href: "/secteurs",
+name:"À propos",
+href:"/about"
 },
 
 {
-name: "Références",
-href: "/references",
+name:"Carrières",
+href:"/careers"
 },
 
 {
-name: "À propos",
-href: "/about",
-},
-
-{
-name: "Contact",
-href: "/contact",
-},
+name:"Blog",
+href:"/blog"
+}
 
 ];
 
 
 
+export default function Navbar(){
+
+
+const [open,setOpen]=useState(false);
+
+const [servicesOpen,setServicesOpen]=useState(false);
+
+
 
 return (
 
-<header
-className="
-sticky
-top-0
-z-50
-w-full
-bg-white/80
-backdrop-blur-xl
-border-b
-border-gray-100
-"
->
+
+<header className={styles.header}>
 
 
-<nav
-className="
-max-w-7xl
-mx-auto
-px-6
-lg:px-8
-py-4
-flex
-items-center
-justify-between
-"
->
-
+<nav className={styles.nav}>
 
 
 {/* LOGO */}
 
-<Link
-href="/"
-className="
-flex
-items-center
-"
->
+
+<Link href="/" >
 
 <Image
 
@@ -110,21 +98,116 @@ priority
 
 
 
+{/* DESKTOP */}
 
-{/* DESKTOP NAVIGATION */}
+
+<div className={styles.menu}>
+
 
 <div
-className="
-hidden
-lg:flex
-items-center
-gap-10
-"
+
+className={styles.dropdown}
+
+onMouseEnter={()=>setServicesOpen(true)}
+
+onMouseLeave={()=>setServicesOpen(false)}
+
 >
 
 
+<button className={styles.link}>
+
+Services
+
+<ChevronDown size={16}/>
+
+</button>
+
+
+
+<AnimatePresence>
+
+
 {
-links.map((link)=>(
+
+servicesOpen &&
+
+<motion.div
+
+initial={{
+
+opacity:0,
+
+y:-10
+
+}}
+
+animate={{
+
+opacity:1,
+
+y:0
+
+}}
+
+exit={{
+
+opacity:0,
+
+y:-10
+
+}}
+
+className={styles.dropdownMenu}
+
+>
+
+
+<Link href="/services/call-center">
+
+
+<Headphones size={18}/>
+
+Call Center
+
+
+</Link>
+
+
+
+<Link href="/services/it">
+
+
+<Code2 size={18}/>
+
+Solutions IT
+
+
+</Link>
+
+
+
+</motion.div>
+
+
+}
+
+
+
+</AnimatePresence>
+
+
+
+</div>
+
+
+
+
+
+
+{
+
+links.map(link=>(
 
 
 <Link
@@ -133,87 +216,48 @@ key={link.name}
 
 href={link.href}
 
-className="
-relative
-text-[#545866]
-font-medium
-transition
-hover:text-[#1449C4]
-
-after:absolute
-after:left-0
-after:-bottom-2
-after:h-[2px]
-after:w-0
-after:bg-[#1449C4]
-after:transition-all
-hover:after:w-full
-
-"
+className={styles.link}
 
 >
 
 {link.name}
 
-
 </Link>
 
 
 ))
+
 }
 
 
-</div>
-
-
-
-
-
-
-
-{/* DESKTOP CTA */}
-
-<div
-className="
-hidden
-lg:block
-"
->
-
-
-<Link
-
-href="/contact"
-
-className="
-bg-[#1449C4]
-hover:bg-[#2F8AFF]
-
-text-white
-
-px-6
-py-3
-
-rounded-full
-
-font-semibold
-
-transition
-
-shadow-lg
-shadow-blue-200
-
-"
-
->
-
-Demander un devis
-
-</Link>
-
 
 </div>
 
+
+
+
+
+
+
+{/* RIGHT */}
+
+
+<div className={styles.right}>
+
+
+<span>
+
+FR | EN
+
+</span>
+
+
+<Button href="/quote">
+    Demander un devis
+</Button>
+
+
+</div>
 
 
 
@@ -222,18 +266,12 @@ Demander un devis
 
 {/* MOBILE BUTTON */}
 
+
 <button
 
+className={styles.mobileButton}
+
 onClick={()=>setOpen(!open)}
-
-className="
-lg:hidden
-text-[#1449C4]
-hover:scale-105
-transition
-"
-
-aria-label="Toggle menu"
 
 >
 
@@ -254,11 +292,7 @@ open ?
 
 
 
-
 </nav>
-
-
-
 
 
 
@@ -266,42 +300,48 @@ open ?
 
 {/* MOBILE MENU */}
 
-<div
 
-className={`
-lg:hidden
-overflow-hidden
-transition-all
-duration-500
-bg-white
-
-${
-open
-?
-"max-h-screen opacity-100 border-t border-gray-100"
-:
-"max-h-0 opacity-0"
-}
-
-`}
-
->
-
-
-<div
-className="
-px-6
-py-8
-flex
-flex-col
-gap-6
-"
->
+<AnimatePresence>
 
 
 {
-links.map((link)=>(
 
+open &&
+
+
+<motion.div
+
+initial={{
+height:0,
+opacity:0
+}}
+
+animate={{
+height:"auto",
+opacity:1
+}}
+
+exit={{
+height:0,
+opacity:0
+}}
+
+className={styles.mobileMenu}
+
+>
+
+
+<Link href="/services">
+
+Services
+
+</Link>
+
+
+
+{
+
+links.map(link=>(
 
 <Link
 
@@ -309,78 +349,39 @@ key={link.name}
 
 href={link.href}
 
-onClick={()=>setOpen(false)}
-
-className="
-text-[#545866]
-font-medium
-hover:text-[#1449C4]
-transition
-"
-
 >
 
 {link.name}
 
 </Link>
 
-
 ))
+
 }
 
 
 
-
-
-
-<Link
-
-href="/contact"
-
-onClick={()=>setOpen(false)}
-
-className="
-bg-[#1449C4]
-hover:bg-[#2F8AFF]
-
-text-white
-
-text-center
-
-px-6
-py-3
-
-rounded-full
-
-font-semibold
-
-transition
-
-"
-
->
+<Button href="/contact">
 
 Demander un devis
 
-</Link>
+</Button>
 
 
 
+</motion.div>
 
 
-</div>
+}
 
 
-</div>
-
-
-
+</AnimatePresence>
 
 
 
 </header>
 
 
-);
+)
 
 }

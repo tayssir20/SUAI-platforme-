@@ -1,62 +1,151 @@
 @import "tailwindcss";
 
+
 :root {
-  --background: #fbfbfd;
-  --foreground: #14161c;
 
-  --primary: #1449c4;
-  --primary-light: #2f8aff;
+--background:#FBFBFD;
 
-  --text-secondary: #545866;
+--foreground:#14161C;
 
-  --border: #e5e7eb;
+--primary:#1449C4;
 
-  --card: #ffffff;
+--primary-light:#2F8AFF;
+
+--secondary:#545866;
+
+--border:#E5E7EB;
+
 }
+
+
 
 html {
-  scroll-behavior: smooth;
+
+scroll-behavior:smooth;
+
 }
+
+
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+background:var(--background);
+
+color:var(--foreground);
+
+font-family:
+Inter,
+Arial,
+Helvetica,
+sans-serif;
+
 }
+
+
 
 section {
-  scroll-margin-top: 90px;
+
+scroll-margin-top:90px;
+
 }
 
-.container-custom {
-  max-width: 1280px;
-  margin: auto;
-  padding-inline: 1.5rem;
-}
+
 
 .btn-primary {
-  background: var(--primary);
-  color: white;
-  padding: .85rem 1.6rem;
-  border-radius: .75rem;
-  transition: .3s;
-  font-weight: 600;
+
+
+display:inline-flex;
+
+align-items:center;
+
+justify-content:center;
+
+
+background:#1449C4;
+
+color:white;
+
+
+padding:
+
+0.85rem
+
+1.8rem;
+
+
+border-radius:9999px;
+
+
+font-weight:600;
+
+
+transition:.3s;
+
+
+box-shadow:
+
+0 10px 25px
+
+rgba(20,73,196,.25);
+
 }
+
+
 
 .btn-primary:hover {
-  background: var(--primary-light);
+
+
+background:#2F8AFF;
+
+
+transform:
+
+translateY(-2px);
+
 }
+
+
 
 .btn-outline {
-  border: 2px solid var(--primary);
-  color: var(--primary);
-  padding: .85rem 1.6rem;
-  border-radius: .75rem;
-  transition: .3s;
-  font-weight: 600;
+
+
+display:inline-flex;
+
+align-items:center;
+
+
+padding:
+
+0.85rem
+
+1.8rem;
+
+
+border:
+
+1px solid #1449C4;
+
+
+color:#1449C4;
+
+
+border-radius:9999px;
+
+
+font-weight:600;
+
+
+transition:.3s;
+
 }
 
+
+
 .btn-outline:hover {
-  background: var(--primary);
-  color: white;
+
+
+background:#1449C4;
+
+color:white;
+
 }
