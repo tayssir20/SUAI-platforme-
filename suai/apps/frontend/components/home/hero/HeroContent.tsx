@@ -4,12 +4,18 @@
 import { motion } from "framer-motion";
 
 import HeroBadge from "./HeroBadge";
-
 import HeroButtons from "./HeroButtons";
 
 
+type Props = {
+ data:any;
+};
 
-export default function HeroContent(){
+
+
+export default function HeroContent({
+ data
+}:Props){
 
 
 return (
@@ -33,7 +39,9 @@ duration:.8
 >
 
 
-<HeroBadge />
+<HeroBadge
+text={data.heroBadge}
+/>
 
 
 
@@ -41,46 +49,35 @@ duration:.8
 
 className="
 mt-8
-
 text-5xl
-
 lg:text-7xl
-
 font-bold
-
 leading-[1.1]
-
 tracking-tight
-
 text-[#14161C]
-
 "
 
 >
 
 
-Votre partenaire stratégique
+{data.heroTitle}
 
 
 <span
 
 className="
 block
-
 text-[#1449C4]
-
 "
 
 >
 
-en Call Center & IT
+{data.heroHighlight}
 
 </span>
 
 
-
 </h1>
-
 
 
 
@@ -89,32 +86,38 @@ en Call Center & IT
 
 className="
 mt-8
-
 max-w-xl
-
 text-lg
-
 lg:text-xl
-
 leading-relaxed
-
 text-[#545866]
-
 "
 
 >
 
-Nous combinons expertise humaine et innovation digitale
-pour accélérer votre croissance grâce à nos solutions
-Call Center et IT.
+{
+data.heroDescription?.[0]
+?.children?.[0]
+?.text
+}
+
 
 </p>
 
 
 
 
+<HeroButtons
 
-<HeroButtons />
+primary={
+data.primaryButton
+}
+
+secondary={
+data.secondaryButton
+}
+
+/>
 
 
 

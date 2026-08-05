@@ -14,78 +14,126 @@ import StatCard from "./StatCard";
 
 import styles from "./stats.module.css";
 
-const stats = [
-    {
-        number: "+10",
-        label: "Années d'expérience",
-        icon: <Briefcase size={28}/>
-    },
-    {
-        number: "+100",
-        label: "Clients satisfaits",
-        icon: <Building2 size={28}/>
-    },
-    {
-        number: "24/7",
-        label: "Support disponible",
-        icon: <Headphones size={28}/>
-    },
-    {
-        number: "500+",
-        label: "Experts",
-        icon: <Users size={28}/>
-    }
-];
 
-export default function Stats(){
+type Props = {
+    data:any;
+};
 
-    return(
 
-        <Section>
 
-            <Container>
+const icons = {
 
-                <div className={styles.header}>
+    users:<Users size={28}/>,
 
-                    <span className={styles.badge}>
-                        NOS CHIFFRES
-                    </span>
+    building:<Building2 size={28}/>,
 
-                    <h2>
-                        Une entreprise qui grandit
-                        avec ses clients.
-                    </h2>
+    headphones:<Headphones size={28}/>,
 
-                    <p>
-                        Depuis plusieurs années,
-                        SUAI accompagne les entreprises
-                        dans leurs projets Call Center,
-                        IT et Intelligence Artificielle.
-                    </p>
+    briefcase:<Briefcase size={28}/>,
 
-                </div>
+};
 
-                <div className={styles.grid}>
 
-                    {
-                        stats.map((item)=>(
 
-                            <StatCard
-                                key={item.label}
-                                number={item.number}
-                                label={item.label}
-                                icon={item.icon}
-                            />
+export default function Stats({
+    data
+}:Props){
 
-                        ))
-                    }
 
-                </div>
+return(
 
-            </Container>
+<Section>
 
-        </Section>
 
-    )
+<Container>
+
+
+
+<div className={styles.header}>
+
+
+<span className={styles.badge}>
+
+{
+data.statsBadge
+}
+
+</span>
+
+
+
+<h2>
+
+{
+data.statsTitle
+}
+
+</h2>
+
+
+
+<p>
+
+{
+data.statsDescription?.[0]?.children?.[0]?.text
+}
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+<div className={styles.grid}>
+
+
+{
+
+data.statistics?.map((item:any)=>(
+
+
+<StatCard
+
+
+key={item.id}
+
+
+number={item.number}
+
+
+label={item.label}
+
+
+icon={
+icons[item.icon as keyof typeof icons]
+}
+
+
+/>
+
+
+))
+
+
+}
+
+
+
+</div>
+
+
+
+</Container>
+
+
+</Section>
+
+
+)
+
 
 }

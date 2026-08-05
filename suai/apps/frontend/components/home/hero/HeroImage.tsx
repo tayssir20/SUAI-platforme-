@@ -1,126 +1,114 @@
 "use client";
 
-
-import Image from "next/image";
-
-import {motion} from "framer-motion";
+import { motion } from "framer-motion";
 
 import HeroFloatingCards from "./HeroFloatingCards";
 
 
+type Props = {
+  image: any;
+};
 
-export default function HeroImage(){
+
+export default function HeroImage({
+  image
+}: Props) {
 
 
-return (
+  console.log("Hero Image :", image);
 
-<div
 
-className="
-
-relative
-
-w-full
-
-max-w-[500px]
-
-h-[600px]
-
-flex
-
-items-center
-
-justify-center
-
-"
-
->
+  const imageUrl =
+    image?.[0]?.url
+      ? `http://localhost:1337${image[0].url}`
+      : "/images/suai-team.jpg";
 
 
 
-<motion.div
+  return (
 
-initial={{
-opacity:0,
-scale:.9
-}}
+    <div
 
-animate={{
-opacity:1,
-scale:1
-}}
+      className="
+        relative
+        w-full
+        max-w-[520px]
+        h-[450px]
+        flex
+        items-center
+        justify-center
+      "
 
-transition={{
-duration:.8
-}}
-
-className="
-
-relative
-
-z-10
-
-w-[420px]
-
-"
-
->
+    >
 
 
-<div
+      <motion.div
 
-className="
+        initial={{
+          opacity:0,
+          scale:0.9
+        }}
 
-overflow-hidden
+        animate={{
+          opacity:1,
+          scale:1
+        }}
 
-rounded-[40px]
+        transition={{
+          duration:0.8
+        }}
 
-shadow-2xl
+        className="
+          relative
+          z-10
+          w-full
+          max-w-[500px]
+        "
 
-border
-
-border-white
-
-"
-
->
-
-
-<Image
-
-src="/images/suai-team.jpg"
-
-alt="SUAI Team"
-
-width={600}
-
-height={700}
-
-className="
-
-object-cover
-
-aspect-[4/5]
-
-"
-
-/>
+      >
 
 
-</div>
+        <div
+
+          className="
+            overflow-hidden
+            rounded-[40px]
+            shadow-2xl
+            border
+            border-white
+            bg-white
+          "
+
+        >
+
+
+          <img
+
+            src={imageUrl}
+
+            alt="SUAI Team"
+
+            className="
+              w-full
+              h-auto
+              object-contain
+            "
+
+          />
+
+
+        </div>
+
+
+      </motion.div>
 
 
 
-</motion.div>
+      <HeroFloatingCards />
 
 
+    </div>
 
-
-<HeroFloatingCards/>
-
-
-</div>
-
-)
+  );
 
 }

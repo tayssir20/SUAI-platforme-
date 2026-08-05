@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_home_statistics",
+  "info": {
+    "displayName": "Statistic"
+  },
+  "options": {},
+  "attributes": {
+    "number": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "users",
+        "building",
+        "headphones",
+        "briefcase"
+      ]
+    }
+  },
+  "config": {}
+}

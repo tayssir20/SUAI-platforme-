@@ -1,0 +1,57 @@
+{
+  "kind": "singleType",
+  "collectionName": "homes",
+  "info": {
+    "singularName": "home",
+    "pluralName": "homes",
+    "displayName": "Home"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "heroBadge": {
+      "type": "string"
+    },
+    "heroTitle": {
+      "type": "string"
+    },
+    "heroDescription": {
+      "type": "blocks"
+    },
+    "heroImage": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "heroHighlight": {
+      "type": "string"
+    },
+    "primaryButton": {
+      "type": "string"
+    },
+    "secondaryButton": {
+      "type": "string"
+    },
+    "statsBadge": {
+      "type": "string"
+    },
+    "statsTitle": {
+      "type": "string"
+    },
+    "statsDescription": {
+      "type": "blocks"
+    },
+    "statistics": {
+      "type": "component",
+      "component": "home.statistic",
+      "repeatable": true
+    }
+  }
+}

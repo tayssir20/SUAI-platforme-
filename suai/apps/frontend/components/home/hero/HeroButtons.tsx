@@ -1,21 +1,39 @@
 "use client";
 
 
-import { ArrowRight } from "lucide-react";
+import {ArrowRight} from "lucide-react";
 
 
-export default function HeroButtons(){
+type Props={
+
+primary:string;
+
+secondary:string;
+
+};
+
+
+
+export default function HeroButtons({
+
+primary,
+
+secondary
+
+}:Props){
 
 
 return (
 
 <div
+
 className="
 flex
 flex-wrap
 gap-5
 mt-10
 "
+
 >
 
 
@@ -26,21 +44,14 @@ group
 flex
 items-center
 gap-3
-
 bg-[#1449C4]
 hover:bg-[#2F8AFF]
-
 transition-all
-
 text-white
-
 px-8
 py-4
-
 rounded-xl
-
 font-semibold
-
 shadow-xl
 shadow-blue-200
 "
@@ -48,7 +59,7 @@ shadow-blue-200
 >
 
 
-Demander un devis
+{primary}
 
 
 <ArrowRight
@@ -68,39 +79,30 @@ transition
 
 
 
-
 <button
 
 className="
 px-8
 py-4
-
 rounded-xl
-
 border-2
 border-[#1449C4]
-
 text-[#1449C4]
-
 font-semibold
-
 hover:bg-blue-50
-
 transition
 "
 
 >
 
 
-Découvrir nos services
+{secondary}
 
 
 </button>
 
 
-
 </div>
-
 
 )
 
