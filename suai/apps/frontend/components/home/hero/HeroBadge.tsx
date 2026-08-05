@@ -1,10 +1,16 @@
 "use client";
 
+import {motion} from "framer-motion";
 
-import { motion } from "framer-motion";
+
+type Props={
+ text:string;
+};
 
 
-export default function HeroBadge(){
+export default function HeroBadge({
+ text
+}:Props){
 
 
 return (
@@ -22,7 +28,7 @@ y:0
 }}
 
 transition={{
-duration:0.6
+duration:.6
 }}
 
 className="
@@ -42,6 +48,7 @@ text-sm
 
 
 <span
+
 className="
 w-2.5
 h-2.5
@@ -49,14 +56,14 @@ rounded-full
 bg-[#2F8AFF]
 animate-pulse
 "
+
 />
 
 
-SUAI DIGITAL SERVICES
+{text}
 
 
 </motion.div>
-
 
 )
 
