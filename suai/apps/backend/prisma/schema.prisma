@@ -18,3 +18,49 @@ model Quote {
   description String   @db.Text
   createdAt   DateTime @default(now())
 }
+
+model Application {
+
+  id Int @id @default(autoincrement())
+
+
+  firstName String
+
+  lastName String
+
+
+  email String
+
+
+  phone String?
+
+
+  message String?
+
+
+  cv String?
+
+
+  jobOfferId String
+
+
+  status ApplicationStatus @default(PENDING)
+
+
+  createdAt DateTime @default(now())
+
+
+}
+
+
+enum ApplicationStatus {
+
+  PENDING
+
+  REVIEWED
+
+  ACCEPTED
+
+  REJECTED
+
+}

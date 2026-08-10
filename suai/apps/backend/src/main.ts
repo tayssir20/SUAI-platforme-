@@ -1,29 +1,35 @@
 import { ValidationPipe } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 import { AppModule } from "./app.module";
+import { join } from "path";
+import * as express from "express";
 
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
 
-async function bootstrap(){
+  // CORS
+  app.enableCors({
+    origin: "http://localhost:3000",
+    credentials: true,
+  });
 
-const app = await NestFactory.create(AppModule);
+  // Validation
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      transform: true,
+    }),
+  );
 
+  // Dossier des CV
+  app.use(
+    "/uploads",
+    express.static(join(process.cwd(), "uploads")),
+  );
 
-app.enableCors({
-  origin:"http://localhost:3000",
-  credentials:true
-});
+  await app.listen(4000);
 
-
-app.useGlobalPipes(
- new ValidationPipe({
-   whitelist:true,
-   transform:true
- })
-);
-
-
-await app.listen(4000);
-
+  console.log("Backend lancé sur http://localhost:4000");
 }
 
 bootstrap();
